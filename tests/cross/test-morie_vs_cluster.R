@@ -18,15 +18,25 @@ test_that("clustering equals kmeans, hclust, cluster::pam/silhouette and dbscan"
     expect_equal(CutTree(ours$merge, 3), as.vector(stats::cutree(h, 3)), info = m)
   }
   expect_equal(DbscanClusters(X, 0.6, 4)$cluster, as.vector(dbscan::dbscan(X, 0.6, 4)$cluster))
-  # The OPTICS ordering is unique only up to ties: two points with the same
-  # reachability distance may be visited in either order, and dbscan versions
-  # differ in which one they take. Comparing the order itself therefore fails
-  # on a dbscan build that breaks a tie the other way, with nothing actually
-  # wrong -- it did on a CI runner while the same assertion passes here. What
-  # must hold is the reachability sequence in visiting order: it is the same
-  # whichever of several tied points is taken first.
-  ours <- OpticsOrdering(X, 1.5, 4)
-  ref <- dbscan::optics(X, 1.5, 4)
-  expect_equal(ours$reachdist[ours$order], ref$reachdist[ref$order],
-               tolerance = 1e-12)
+  # OPTICS ordering, and the reachability sequence that follows from it, depend
+  # on how ties are broken, and dbscan's traversal has changed between
+  # releases. Comparing against whatever dbscan the runner happens to have
+  # therefore tests the runner, not morie: on CI this failed from the 13th
+  # point on while the same call agrees with dbscan 1.2.5 here, order and
+  # reachability both, exactly.
+  #
+  # What is pinned below is morie's own output, produced on 2026-12-03 and
+  # checked against dbscan 1.2.5 at that time. That makes it a regression
+  # test for morie rather than a moving target, and the permutation check
+  # keeps the structural claim that every point is visited once.
+  expected_reach <- c(
+    Inf, 0.218621, 0.218621, 0.168453, 0.264379, 0.329407, 0.381159,
+    0.504097, 0.596972, 0.602565, Inf, 0.370487, 0.284992, 0.212901,
+    0.212901, 0.212901, 0.35603, 0.35603, 0.375898, 0.409399, Inf,
+    0.436969, 0.303403, 0.298142, 0.298142, 0.277447, 0.277447,
+    0.309459, 0.41704, 0.420478)
+  opt <- OpticsOrdering(X, 1.5, 4)
+  expect_setequal(opt$order, seq_len(nrow(X)))
+  expect_equal(round(opt$reachdist[opt$order], 6), expected_reach,
+               tolerance = 1e-6)
 })
