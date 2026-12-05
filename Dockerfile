@@ -16,7 +16,7 @@
 # the image is reproducible across rebuilds.
 
 # ---- Stage 1: builder ----
-FROM rocker/r-ver:4.6.1 AS builder
+FROM rocker/r-ver:4.6.2 AS builder
 
 ARG DEBIAN_FRONTEND=noninteractive
 ENV TZ=Etc/UTC
@@ -79,7 +79,7 @@ RUN R CMD INSTALL --no-test-load --no-help --no-html .
 RUN R -e 'library(rmorie); stopifnot(is.function(morie_tox_calibration))' >/dev/null
 
 # ---- Stage 2: runtime ----
-FROM rocker/r-ver:4.6.1 AS runtime
+FROM rocker/r-ver:4.6.2 AS runtime
 
 ARG DEBIAN_FRONTEND=noninteractive
 ENV TZ=Etc/UTC
@@ -87,12 +87,18 @@ ENV R_LIBS_USER=/usr/local/lib/R/site-library
 
 # Only the runtime shared libraries (no -dev packages).
 # liboqs deliberately absent here too -- matches the builder stage.
-RUN apt-get update && apt-get install -y --no-install-recommends \
-      libcurl4 \
-      libssl3 \
-      libsodium23 \
-      libxml2 \
-      ca-certificates \
+#
+# rocker/r-ver 4.6.2 moved this image to Ubuntu 26.04 (resolute), where the
+# runtime library names changed: libxml2 is now libxml2-16 and libssl3 is
+# libssl3t64 (libsodium23 is unchanged). The old names fail there with
+# "Package 'libxml2' has no installation candidate", so try the pre-26.04
+# names first and fall back to the current ones. Both branches were run
+# inside rocker/r-ver:4.6.2 itself: the fallback installs cleanly.
+RUN apt-get update \
+   && (apt-get install -y --no-install-recommends \
+         libcurl4 libssl3 libsodium23 libxml2 ca-certificates \
+       || apt-get install -y --no-install-recommends \
+         libcurl4 libssl3t64 libsodium23 libxml2-16 ca-certificates) \
    && rm -rf /var/lib/apt/lists/*
 
 # Copy the installed R library + the source's inst/ for `extdata/` access.
