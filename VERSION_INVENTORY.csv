@@ -2732,6 +2732,8 @@ File,Line,Status,Version,Context
 ./tests/testthat/test-crypto-hybrid-1_4_0.R,9,STALE_OR_DEP,1.4.0,"test_that(the 1.4.0 container carries its marker and its key needs the KEM secret; {"
 ./tests/testthat/test-crypto-hybrid-1_4_0.R,16,STALE_OR_DEP,1.4.0,"# the 1.3.x attack: the public-data derivation does not open a 1.4.0 file"
 ./tests/testthat/test-crypto-hybrid-1_4_0.R,45,STALE_OR_DEP,1.4.0,"test_that(rmorie opens a container and key file written by morie (Python) 1.4.0; {"
+./tests/testthat/test-crypto-malformed.R,4,CURRENT,1.5.5,"# passed to liboqs before its length was checked; and the 1.5.5 follow-up; where"
+./tests/testthat/test-crypto-malformed.R,52,CURRENT,1.5.5,"# ML-DSA: where the 1.5.5 defect was"
 ./tests/testthat/test-crypto-native-sym.R,35,STALE_OR_DEP,2.8.2,"test_that(ChaCha20-Poly1305 reproduces RFC 8439 section 2.8.2 and refuses a changed message; {"
 ./tests/testthat/test-crypto-pqc-extra-hardening.R,4,STALE_OR_DEP,1.2.4,"# 5ed99481 snapshot (rmorie 1.2.4); all of which were still present at"
 ./tests/testthat/test-crypto-pqc-extra-hardening.R,5,STALE_OR_DEP,1.5.4,"# 1.5.4:"
