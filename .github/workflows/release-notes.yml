@@ -59,6 +59,11 @@ jobs:
             echo "no section for $v in $NOTES_FILE" >&2
             printf 'Release %s.\n' "$v" > notes.md
           fi
+          # The v1.5.5 release came back with a carriage return at the end of every
+          # bullet, though this script writes 
+ and the file it reads has no CR. The
+          # runner was not reproduced, so the characters are removed here instead.
+          tr -d '' < notes.md > notes.clean && mv notes.clean notes.md
           echo "VERSION=$v" >> "$GITHUB_ENV"
       - name: Create or update the release
         env:
