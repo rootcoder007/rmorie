@@ -93,7 +93,8 @@ test_that("an empty message and an empty aad are not warnings either", {
 
     key <- as.raw(rep(1L, 32)); nonce <- as.raw(rep(2L, 12))
     sealed <- morie_crypto_chacha20_poly1305_encrypt(key, nonce, raw(0), raw(0))
-    expect_silent(morie_crypto_chacha20_poly1305_decrypt(key, nonce, sealed, raw(0)))
+    # encrypt() returns list(ct=, tag=), as its own example shows
+    expect_silent(morie_crypto_chacha20_poly1305_decrypt(key, nonce, c(sealed$ct, sealed$tag), raw(0)))
     succeed()
   })
 })

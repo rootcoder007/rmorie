@@ -91,7 +91,7 @@ SEXP morie_crypto_chacha20poly1305_encrypt(
     Rcpp::stop("crypto_aead_chacha20poly1305_ietf_encrypt failed");
   ct.resize(ct_len);
   RawVector out(ct_len);
-  std::memcpy(&out[0], ct.data(), ct_len);
+  if (ct_len) std::memcpy(&out[0], ct.data(), ct_len);
   return out;
 #else
   Rcpp::stop("morie was built without libsodium; reinstall with "
@@ -131,7 +131,10 @@ SEXP morie_crypto_chacha20poly1305_decrypt(
     Rcpp::stop("ChaCha20-Poly1305 decrypt failed: bad tag, key, or nonce");
   pt.resize(pt_len);
   RawVector out(pt_len);
-  std::memcpy(&out[0], pt.data(), pt_len);
+  // A correctly sealed empty message decrypts to zero bytes. Taking &out[0] of
+  // an empty RawVector is R's "subscript out of bounds", which warns and, under
+  // options(warn = 2), turns a correct answer into an error.
+  if (pt_len) std::memcpy(&out[0], pt.data(), pt_len);
   return out;
 #else
   Rcpp::stop("morie was built without libsodium");
