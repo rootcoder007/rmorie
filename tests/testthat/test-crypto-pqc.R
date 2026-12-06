@@ -93,6 +93,21 @@ test_that("ML-DSA-65 verify rejects modified message", {
   expect_false(morie_crypto_mldsa65_verify(kp$pk, tampered, sig))
 })
 
+test_that("ML-DSA-65 verify answers false for a signature of the wrong length", {
+  # A stress run took &signature[0] of an empty vector, which is an R subscript
+  # out of bounds: it warned, and under options(warn = 2) that turned the false
+  # answer into an error. Every wrong length must simply be false.
+  kp <- morie_crypto_mldsa65_keygen()
+  msg <- charToRaw("stress")
+
+  withr::with_options(list(warn = 2), {
+    expect_false(morie_crypto_mldsa65_verify(kp$pk, msg, raw(0)))
+    expect_false(morie_crypto_mldsa65_verify(kp$pk, msg, raw(1)))
+    expect_false(morie_crypto_mldsa65_verify(kp$pk, msg, charToRaw("short")))
+    expect_false(morie_crypto_mldsa65_verify(kp$pk, msg, raw(5000)))
+  })
+})
+
 test_that("ML-DSA-65 verify rejects wrong pk", {
   kpA <- morie_crypto_mldsa65_keygen()
   kpB <- morie_crypto_mldsa65_keygen()
