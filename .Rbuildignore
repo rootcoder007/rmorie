@@ -108,3 +108,4 @@
 ^inst/extdata/uof_dictionary\.json$
 ^tools/siu-cli/build$
 ^research$
+^tools/semgrep$
