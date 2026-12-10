@@ -291,9 +291,11 @@ in*), and falls back to a keyword answer that needs no network.
 
 ### Linux — apt / dnf
 
-Debian, Ubuntu and Fedora can install rmorie and its companions (each installs from r-universe and compiles on your machine) from the signed
-[apt.rmorie.com](https://apt.rmorie.com/) repository, which also
-covers dnf4, RHEL and yum:
+Debian 13 or newer, Ubuntu 24.04 or newer, Fedora 41 or newer and Rocky Linux
+9 and 10 can install rmorie and its companions (each installs from r-universe
+and compiles on your machine) from the signed
+[apt.rmorie.com](https://apt.rmorie.com/) repository. Debian 12 and Ubuntu
+22.04 ship an R older than the 4.3 that rmorie needs.
 
 ```bash
 # Debian / Ubuntu
@@ -307,6 +309,12 @@ sudo apt install rmorie rmoriedata rmoriebricklayer
 
 # Fedora 41+
 sudo dnf config-manager addrepo --from-repofile=https://apt.rmorie.com/rpm/morie.repo
+sudo dnf install rmorie rmoriedata rmoriebricklayer
+
+# Rocky Linux 9 and 10 (R comes from EPEL, which needs CRB)
+sudo dnf install epel-release
+sudo dnf config-manager --set-enabled crb
+sudo curl -fsSL https://apt.rmorie.com/rpm/morie.repo -o /etc/yum.repos.d/morie.repo
 sudo dnf install rmorie rmoriedata rmoriebricklayer
 ```
 
