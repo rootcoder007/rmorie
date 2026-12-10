@@ -45,10 +45,6 @@
 ^VERSION_INVENTORY\.csv$
 ^figures$
 ^pkgdown$
-^\.cursor$
-^\.windsurf$
-^\.clinerules$
-^\.opencode$
 ^\.mailmap$
 ^5\.rds$
 ^inst/extdata/_unified_catalog\.csv$
