@@ -121,9 +121,9 @@ jobs:
         if: runner.os == 'Linux'
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
 
-      - uses: r-lib/actions/setup-pandoc@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+      - uses: r-lib/actions/setup-pandoc@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2
 
-      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+      - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2
         with:
           r-version: ${{ matrix.config.r }}
           use-public-rspm: true
@@ -228,7 +228,7 @@ jobs:
       - id: deps
         if: runner.os != 'macOS'
         continue-on-error: true
-        uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+        uses: r-lib/actions/setup-r-dependencies@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2
         env:
           GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
           # ECOSolveR (via HonestDiD) vendors a SuiteSparse/AMD Makefile that
@@ -260,7 +260,7 @@ jobs:
           fi
           sudo apt-get update -qq 2>/dev/null || sudo apt-get update -qq || true
       - if: runner.os != 'macOS' && steps.deps.outcome == 'failure'
-        uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+        uses: r-lib/actions/setup-r-dependencies@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2
         env:
           GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
           # ECOSolveR (via HonestDiD) vendors a SuiteSparse/AMD Makefile that
@@ -412,7 +412,7 @@ jobs:
           fi
         shell: bash
 
-      - uses: r-lib/actions/check-r-package@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+      - uses: r-lib/actions/check-r-package@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2
         with:
           upload-snapshots: true
           args: ${{ steps.check_args.outputs.args }}
